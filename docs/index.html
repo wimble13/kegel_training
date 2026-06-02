@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#121820" />
+    <title>PC肌训练</title>
+    <link rel="stylesheet" href="./app.css" />
+    <script>
+      // 兜底：把任何脚本错误直接显示在页面上，避免白屏看不到原因
+      (function () {
+        function show(msg) {
+          try {
+            var el = document.getElementById('app') || document.body;
+            var pre = document.createElement('pre');
+            pre.style.cssText =
+              'position:fixed;left:8px;right:8px;top:8px;padding:12px;border-radius:8px;background:#1b212c;color:#ffb4b4;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-all;z-index:99999;max-height:80vh;overflow:auto;border:1px solid #5a2730;';
+            pre.textContent = msg;
+            el && el.appendChild(pre);
+          } catch (e) {}
+        }
+        window.addEventListener('error', function (e) {
+          show(
+            '[error] ' +
+              (e && e.message ? e.message : '') +
+              '\n' +
+              (e && e.filename ? e.filename + ':' + e.lineno + ':' + e.colno : '')
+          );
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e && e.reason;
+          var msg = r && r.message ? r.message : String(r);
+          show('[promise] ' + msg + '\n' + (r && r.stack ? r.stack : ''));
+        });
+        // 立即打一个心跳：方便确认 JS 引擎是否启动
+        try {
+          document.addEventListener('DOMContentLoaded', function () {
+            var el = document.getElementById('app');
+            if (el && !el.innerHTML) {
+              el.innerHTML =
+                '<div style="padding:24px;color:#fff;font-size:14px;">正在加载…</div>';
+            }
+          });
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+    <div id="modal-root"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

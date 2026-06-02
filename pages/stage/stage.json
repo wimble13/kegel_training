@@ -1,9 +1,0 @@
-{
-  "navigationBarTitleText": "训练",
-  "navigationBarBackgroundColor": "#121820",
-  "navigationBarTextStyle": "white",
-  "disableScroll": true,
-  "usingComponents": {
-    "slot-picker": "/components/slot-picker/slot-picker"
-  }
-}

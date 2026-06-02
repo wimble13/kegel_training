@@ -1,9 +1,0 @@
-{
-  "navigationBarTitleText": "训练记录",
-  "navigationBarBackgroundColor": "#2a2e36",
-  "navigationBarTextStyle": "white",
-  "disableScroll": true,
-  "usingComponents": {
-    "month-calendar": "/components/month-calendar/month-calendar"
-  }
-}
