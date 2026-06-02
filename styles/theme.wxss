@@ -1,0 +1,150 @@
+/* 白天主题：淡黄白 */
+.theme-day.page,
+.theme-day.page-fill {
+  background: #faf6ed;
+  color: #3d3428;
+}
+
+.theme-day .header__stat {
+  color: rgba(61, 52, 40, 0.65);
+}
+
+.theme-day .header__title {
+  color: #3d3428;
+}
+
+.theme-day .header__sub {
+  color: rgba(61, 52, 40, 0.4);
+}
+
+.theme-day .header__record {
+  color: #8b6914;
+  border-color: rgba(139, 105, 20, 0.35);
+}
+
+.theme-day .card-tap-tip {
+  color: rgba(61, 52, 40, 0.45);
+}
+
+.theme-day .footer-link {
+  color: #8b6914;
+}
+
+.theme-day .page-bottom {
+  background: #faf6ed;
+}
+
+.theme-day .card__name,
+.theme-day .card__dur {
+  color: #3d3428;
+}
+
+.theme-day .card__dur {
+  color: rgba(61, 52, 40, 0.85);
+}
+
+.theme-day .card__stat-label {
+  color: rgba(61, 52, 40, 0.7);
+}
+
+.theme-day .card__overlay--stage {
+  background: linear-gradient(180deg, transparent 38%, rgba(255, 250, 235, 0.92) 100%);
+}
+
+.theme-day .card__img--stage {
+  background: linear-gradient(180deg, rgba(255, 236, 180, 0.55) 0%, transparent 100%);
+}
+
+.theme-day .card__stats--stage {
+  background: rgba(255, 250, 235, 0.88);
+}
+
+.theme-day.train-page,
+.theme-day .train-page {
+  background: linear-gradient(180deg, #fff9eb 0%, #faf6ed 55%, #f5efe0 100%);
+  color: #3d3428;
+}
+
+.theme-day .train-nav__title {
+  color: #3d3428;
+}
+
+.theme-day .ring-inner {
+  background: linear-gradient(180deg, #f5e6c8 0%, #ede0c8 100%);
+}
+
+.theme-day .ring-liquid {
+  background: linear-gradient(180deg, #f0d78c 0%, #e8c468 55%, #d4a84a 100%);
+}
+
+.theme-day .ring-wave {
+  background: rgba(255, 240, 200, 0.7);
+}
+
+.theme-day .ring-pct {
+  color: #3d3428;
+  text-shadow: none;
+}
+
+.theme-day .action-line {
+  color: rgba(61, 52, 40, 0.9);
+}
+
+.theme-day .dock-pause {
+  background: #e8e0d4;
+}
+
+.theme-day .pause-bar {
+  background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+}
+
+.theme-day .play-tri {
+  border-left-color: #d97706;
+}
+
+.theme-day .dock-timer {
+  color: #3d3428;
+}
+
+.theme-day .dock-side__label {
+  color: rgba(61, 52, 40, 0.5);
+}
+
+.theme-day .icon-volume--on,
+.theme-day .icon-vibrate--on {
+  --icon-stroke: #d97706;
+}
+
+.theme-day .icon-volume--off,
+.theme-day .icon-vibrate--off {
+  --icon-stroke: rgba(168, 152, 136, 0.65);
+}
+
+.theme-day.record-page {
+  background: #f0ebe3;
+}
+
+.theme-day.record-page .hero {
+  background: #ebe4d4;
+  color: #3d3428;
+}
+
+.theme-day.record-page .hero__label,
+.theme-day.record-page .hero__stat-label {
+  color: rgba(61, 52, 40, 0.6);
+}
+
+.theme-day.record-page .hero__min,
+.theme-day.record-page .hero__stat-val {
+  color: #3d3428;
+}
+
+.theme-day.record-page .hero__title {
+  color: #c17f24;
+}
+
+.theme-day.record-page .record-scroll {
+  background: #f0ebe3;
+}
+
+/* 夜间主题保持原深色 */

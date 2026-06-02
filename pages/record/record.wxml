@@ -1,0 +1,40 @@
+<view class="page page-fill record-page theme-{{theme}}">
+  <view class="hero">
+    <text class="hero__label">累计锻炼时长</text>
+    <view class="hero__row">
+      <text class="hero__min">{{durationText}}</text>
+      <text class="hero__title">{{title}}</text>
+    </view>
+    <view class="hero__stats">
+      <view class="hero__stat">
+        <text class="hero__stat-val">{{sessions}}</text>
+        <text class="hero__stat-label">完成(次)</text>
+      </view>
+      <view class="hero__stat">
+        <text class="hero__stat-val">{{days}}</text>
+        <text class="hero__stat-label">累计(天)</text>
+      </view>
+      <view class="hero__stat">
+        <text class="hero__stat-val">{{xp}}</text>
+        <text class="hero__stat-label">获得(经验)</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view
+    class="record-scroll page-scroll"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    style="padding-bottom: {{safeBottomRpx}}rpx;"
+  >
+    <month-calendar
+      year="{{year}}"
+      month="{{month}}"
+      trained-dates="{{trainedDates}}"
+      today-str="{{todayStr}}"
+      collapsed="{{collapsed}}"
+      bind:toggle="onCalendarToggle"
+    />
+  </scroll-view>
+</view>

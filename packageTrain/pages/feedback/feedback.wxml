@@ -1,0 +1,64 @@
+<view class="feedback-page" style="padding-bottom: {{safeBottomRpx}}rpx;">
+  <view class="hero" style="padding-top: {{statusBarRpx}}rpx;">
+    <view class="hero__top">
+      <view class="hero__back" bindtap="onBack" aria-role="button">
+        <text class="hero__back-icon">‹</text>
+      </view>
+      <text class="hero__title">训练结束</text>
+      <view class="hero__back hero__back--placeholder"></view>
+    </view>
+    <text class="hero__stage">{{stageLine}}完成</text>
+    <view class="hero__xp">
+      <view class="hero__star-wrap">
+        <text class="hero__star">★</text>
+      </view>
+      <text class="hero__xp-text">+{{xp}} 经验值</text>
+    </view>
+  </view>
+
+  <scroll-view class="feedback-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="card">
+      <text class="card__question">请问您对本次训练的感受如何？</text>
+      <view class="feel-row">
+        <view
+          wx:for="{{ratings}}"
+          wx:key="id"
+          class="feel-item {{rating === item.id ? 'feel-item--on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="pickRating"
+        >
+          <view class="feel-item__icon-wrap">
+            <text class="feel-item__icon">{{item.face}}</text>
+          </view>
+          <text class="feel-item__label">{{item.label}}</text>
+        </view>
+      </view>
+      <text class="card__hint">我们会根据您的选择更有针对性的调整接下来的方案</text>
+    </view>
+
+    <view class="card">
+      <text class="card__title">训练心得</text>
+      <view class="note-box">
+        <text class="note-box__edit">✎</text>
+        <textarea
+          class="note-box__input"
+          placeholder="请记录个人的心得体会~(最少15个字)"
+          placeholder-class="note-box__placeholder"
+          maxlength="500"
+          value="{{note}}"
+          bindinput="onNoteInput"
+          auto-height
+        />
+      </view>
+    </view>
+
+    <view class="warm-tip">
+      <text class="warm-tip__label">温馨提示：</text>
+      <text class="warm-tip__body">训练结束之后，建议起来活动一下身体，建议做几次深呼吸</text>
+    </view>
+  </scroll-view>
+
+  <view class="footer">
+    <button class="submit-btn" bindtap="onSubmit">提交</button>
+  </view>
+</view>

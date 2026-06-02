@@ -1,0 +1,39 @@
+<view class="page page-fill theme-{{theme}}" wx:if="{{stage}}">
+  <view class="card-tap" bindtap="onCardTap">
+    <view
+      class="card"
+      style="background: {{stage.gradient}}; height: {{stageCardHeightRpx}}rpx;"
+    >
+      <view class="card__img card__img--stage theme-{{theme}}"></view>
+      <view class="card__overlay card__overlay--stage theme-{{theme}}"></view>
+      <view class="card__top">
+        <text class="card__name">{{cardTitle}}</text>
+        <text class="card__dur">本次训练时长：{{durationText}}</text>
+        <text class="card__hint" wx:if="{{todayComplete}}">今日已达标 ✓，可继续加练</text>
+        <text class="card__hint card__hint--slot" wx:elif="{{slotComplete}}">本时段已完成，可继续训练</text>
+      </view>
+      <view class="card__stats card__stats--stage theme-{{theme}}">
+        <view class="card__stat">
+          <text class="card__stat-val card__stat-val--green">{{recommendDays}}</text>
+          <text class="card__stat-label">建议训练天数</text>
+        </view>
+        <view class="card__stat">
+          <text class="card__stat-val card__stat-val--yellow">{{trainedDays}}</text>
+          <text class="card__stat-label">已训练（天）</text>
+        </view>
+      </view>
+    </view>
+    <text class="card-tap-tip">点击卡片开始 / 继续训练</text>
+  </view>
+
+  <view class="page-bottom" style="padding-bottom: {{safeBottomRpx}}rpx;">
+    <slot-picker
+      slots="{{stage.slots}}"
+      active="{{slot}}"
+      completed="{{completed}}"
+      theme="{{theme}}"
+      bind:change="onSlotChange"
+    />
+    <view class="footer-link" bindtap="goRecord">查看训练记录</view>
+  </view>
+</view>

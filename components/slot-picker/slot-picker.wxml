@@ -1,0 +1,14 @@
+<view class="picker picker--{{theme}}">
+  <view
+    wx:for="{{items}}"
+    wx:key="id"
+    class="picker__item {{active === item.id ? 'picker__item--active' : ''}} {{item.major ? 'picker__item--major' : ''}}"
+    data-id="{{item.id}}"
+    bindtap="onPick"
+  >
+    <text class="picker__icon">{{item.icon}}</text>
+    <text class="picker__label">{{item.label}}</text>
+    <text class="picker__done" wx:if="{{item.done}}">✓</text>
+    <view class="picker__line" wx:if="{{active === item.id}}"></view>
+  </view>
+</view>

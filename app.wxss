@@ -1,0 +1,15 @@
+/**app.wxss**/
+@import './styles/layout.wxss';
+@import './styles/theme.wxss';
+
+page {
+  background: #121820;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  /* 避免 iOS 横滑回弹露出白边 */
+  overflow-x: hidden;
+}
+
+button::after {
+  border: none;
+}

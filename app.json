@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/stage/stage",
+    "pages/record/record"
+  ],
+  "subPackages": [
+    {
+      "root": "packageTrain",
+      "name": "train",
+      "pages": ["pages/train/train", "pages/feedback/feedback"]
+    }
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "PC肌训练",
+    "navigationBarBackgroundColor": "#121820",
+    "backgroundColor": "#121820",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "requiredBackgroundModes": ["audio"]
+}

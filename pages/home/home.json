@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "PC肌训练",
+  "navigationBarBackgroundColor": "#121820",
+  "navigationBarTextStyle": "white",
+  "disableScroll": true,
+  "usingComponents": {
+    "stage-card": "/components/stage-card/stage-card"
+  }
+}

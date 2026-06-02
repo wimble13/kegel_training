@@ -1,0 +1,64 @@
+<view class="train-page theme-{{theme}}" style="padding-bottom: {{safeBottomRpx}}rpx;">
+  <view
+    class="train-nav"
+    style="padding-top: {{navTopRpx}}rpx; padding-left: {{capsulePadRpx}}rpx; padding-right: {{capsulePadRpx}}rpx;"
+  >
+    <text class="train-nav__title">{{navTitle}}</text>
+  </view>
+
+  <view class="train-main">
+    <view class="ring-box">
+      <view class="ring-outer">
+        <view class="ring-inner">
+          <view class="ring-liquid" style="height: {{progressPercent}}%;">
+            <view class="ring-wave ring-wave--1"></view>
+            <view class="ring-wave ring-wave--2"></view>
+          </view>
+          <text class="ring-pct">{{progressPercent}}%</text>
+        </view>
+      </view>
+    </view>
+    <text class="action-line">动作细节:{{actionPhase}}</text>
+  </view>
+
+  <view class="train-dock">
+    <view class="dock-side" bindtap="toggleVolume">
+      <view class="icon-volume {{soundOn ? 'icon-volume--on' : 'icon-volume--off'}}">
+        <view class="icon-volume__glyph"></view>
+      </view>
+      <text class="dock-side__label">{{soundLabel}}</text>
+    </view>
+
+    <view class="dock-center">
+      <view
+        class="dock-pause {{paused ? 'dock-pause--play' : ''}}"
+        bindtap="togglePause"
+        bindlongpress="onPauseLongPress"
+      >
+        <view wx:if="{{!paused}}" class="pause-bars">
+          <view class="pause-bar"></view>
+          <view class="pause-bar"></view>
+        </view>
+        <view wx:else class="play-tri"></view>
+      </view>
+      <text class="dock-timer">{{display}}</text>
+    </view>
+
+    <view class="dock-side" bindtap="toggleHaptic">
+      <view class="icon-vibrate {{hapticOn ? 'icon-vibrate--on' : 'icon-vibrate--off'}}">
+        <view class="icon-vibrate__side">
+          <view class="icon-vibrate__tick icon-vibrate__tick--3"></view>
+          <view class="icon-vibrate__tick icon-vibrate__tick--2"></view>
+          <view class="icon-vibrate__tick icon-vibrate__tick--1"></view>
+        </view>
+        <view class="icon-vibrate__phone"></view>
+        <view class="icon-vibrate__side">
+          <view class="icon-vibrate__tick icon-vibrate__tick--1"></view>
+          <view class="icon-vibrate__tick icon-vibrate__tick--2"></view>
+          <view class="icon-vibrate__tick icon-vibrate__tick--3"></view>
+        </view>
+      </view>
+      <text class="dock-side__label">{{hapticLabel}}</text>
+    </view>
+  </view>
+</view>
