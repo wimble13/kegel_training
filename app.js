@@ -35,17 +35,10 @@ import { enableKeepScreenOn, releaseKeepScreenOn } from './lib/screen.js'
 import { showModal, showToast } from './lib/ui.js'
 import { parseHash, navigate } from './lib/router.js'
 import {
-  REPO_CONFIG,
-  getRepoConfig,
-  setRepoConfig,
-  TOKEN_KEY,
   USER_KEY,
-  getToken,
-  setToken,
   getUserName,
   setUserName,
 } from './lib/config.js'
-import { testConnection, clearCache } from './lib/api.js'
 
 const appEl = document.getElementById('app')
 let cleanupCurrent = null
@@ -108,59 +101,29 @@ function ensureUser() {
         <div class="onboard__card">
           <div class="onboard__title">开始训练</div>
           <div class="onboard__desc">
-            请输入昵称，训练数据将保存在 GitHub 仓库 <b>${REPO_CONFIG.owner}/${REPO_CONFIG.repo}</b> 的 <code>${REPO_CONFIG.path}</code>。
+            请输入昵称。训练数据仅保存在你的浏览器 localStorage，不会上传到任何服务器。
           </div>
           <label class="onboard__label">昵称</label>
           <input id="nickInput" class="onboard__input" type="text" autocomplete="off" maxlength="32" placeholder="例如：小明" />
-          <label class="onboard__label">GitHub Token（Contents: Read/Write）</label>
-          <input id="tokenInput" class="onboard__input" type="password" autocomplete="off" placeholder="ghp_..." />
           <div class="onboard__hint">
-            Token 仅保存在你的浏览器 localStorage，不会上传到任何地方。可点下方按钮跳过，仅用本地缓存。
+            数据保存在本设备。清除浏览器数据会导致记录丢失。
           </div>
           <button id="enterBtn" class="onboard__primary">进入训练</button>
-          <button id="skipBtn" class="onboard__ghost">暂不连接服务器（仅本地缓存）</button>
         </div>
       </div>
     `)
-    const ok = async () => {
+    const ok = () => {
       const nick = (qs('#nickInput')?.value || '').trim()
-      const tok = (qs('#tokenInput')?.value || '').trim()
       if (!nick) {
         showToast('请输入昵称')
         return
       }
-      if (!tok) {
-        showToast('请输入 GitHub Token')
-        return
-      }
-      setUserName(nick)
-      setToken(tok)
-      try {
-        await testConnection()
-        clearCache()
-        showToast('连接成功')
-        setTimeout(() => resolve(true), 200)
-      } catch (e) {
-        showToast('Token 校验失败：' + (e?.message || '未知错误'))
-        // 仍然允许进入（无服务器时仍可使用本地缓存）
-        setTimeout(() => resolve(true), 200)
-      }
-    }
-    qs('#enterBtn')?.addEventListener('click', ok)
-    qs('#skipBtn')?.addEventListener('click', () => {
-      const nick = (qs('#nickInput')?.value || '').trim()
-      if (!nick) {
-        showToast('请先输入昵称')
-        return
-      }
       setUserName(nick)
       resolve(true)
-    })
-    qs('#tokenInput')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') ok()
-    })
+    }
+    qs('#enterBtn')?.addEventListener('click', ok)
     qs('#nickInput')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') qs('#tokenInput')?.focus()
+      if (e.key === 'Enter') ok()
     })
   })
 }
@@ -242,8 +205,8 @@ function mountHome() {
     })
   })
 
-  // 后台拉取一次最新 summary
-  refresh().catch(() => {})
+  // 本地刷新一次 summary
+  refresh()
 
   return () => {
     releaseKeepScreenOn()
@@ -349,7 +312,7 @@ function mountStage(stageId) {
   }
 
   refreshStage()
-  refresh().catch(() => {})
+  refresh()
 
   return () => {
     releaseKeepScreenOn()
